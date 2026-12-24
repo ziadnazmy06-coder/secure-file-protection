@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secure-file-protection"
+version = "2.0.0"
+description = "Authenticated file encryption: AES-256-GCM, RSA-OAEP, RSA-PSS signatures and a SHA-256/3DES/AES/RSA integrity envelope."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["pycryptodome>=3.20"]
+keywords = ["cryptography", "encryption", "aes-gcm", "rsa", "education"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sfp = "sfp.cli:main"
+
+[tool.setuptools]
+packages = ["sfp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
